@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadPredictor Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">LP</div>
+        <h1>LeadPredictor</h1>
+      </div>
+      <div class="card">
+        <label for="language">Език</label>
+        <select id="language" disabled>
+          <option>English</option>
+        </select>
+      </div>
+      <div class="card">
+        <label for="currency">Валута</label>
+        <select id="currency" disabled>
+          <option>$ US Dollar</option>
+        </select>
+      </div>
+      <div class="card">
+        <label for="campaign-start">Начало на кампания</label>
+        <input id="campaign-start" type="date" value="2026-05-08" />
+        <label for="campaign-end">Край на кампания</label>
+        <input id="campaign-end" type="date" value="2026-11-04" />
+      </div>
+      <div class="card">
+        <label for="revenue">Общ оборот</label>
+        <input id="revenue" type="number" min="0" value="10000" />
+        <label for="avg-order">Средна стойност на поръчката</label>
+        <input id="avg-order" type="number" min="1" value="1000" />
+      </div>
+      <div class="hint-card">
+        <h2>Подсказки</h2>
+        <p>Формула 01: Необходимия брой клиенти за постигане посочения оборот при посочената средна стойност на поръчката се изчислява като разделим оборота на средната стойност на поръчката.</p>
+        <p>Формула 02: Необходимия брой потенциални клиенти (leads) се изчислява по следната формула: Клиенти * 100 / Процент на отговорите от потенциални клиенти = Потенциални клиенти.</p>
+        <p>Формула 03: Необходимия брой контакти (prospects) се изчислява по следната формула: Потенциални клиенти * 100 / Процент на отговорите от контакти = Контакти.</p>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <section class="results-panel">
+        <div class="result-card">
+          <span class="label">Потребители</span>
+          <strong id="customers">0</strong>
+        </div>
+        <div class="result-card">
+          <span class="label">Leads</span>
+          <strong id="leads">0</strong>
+        </div>
+        <div class="result-card">
+          <span class="label">Prospects</span>
+          <strong id="prospects">0</strong>
+        </div>
+      </section>
+
+      <section class="controls-panel">
+        <div class="control-row">
+          <label for="lead-rate">Процент отговори от leads</label>
+          <input id="lead-rate" type="range" min="1" max="100" value="40" />
+          <span id="lead-rate-value">40%</span>
+        </div>
+        <div class="control-row">
+          <label for="prospect-rate">Процент отговори от prospects</label>
+          <input id="prospect-rate" type="range" min="1" max="100" value="20" />
+          <span id="prospect-rate-value">20%</span>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
